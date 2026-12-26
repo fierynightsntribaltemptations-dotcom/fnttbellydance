@@ -442,3 +442,18 @@ body.fn-body {
   .fn-logo-full { display: none; }
   .fn-badge-grid { grid-template-columns: repeat(2, 1fr); }
 }
+
+/* Flame bullets and gold labels (replaces emojis, Dec 2026) */
+ul.fn-flames { list-style: none; padding-left: 0; }
+ul.fn-flames li { position: relative; padding-left: 1.6em; margin-bottom: .45em; }
+ul.fn-flames li::before {
+  content: ""; position: absolute; left: .15em; top: .25em; width: .8em; height: 1.05em;
+  background: var(--accent);
+  -webkit-mask: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 46 60'%3E%3Cpath d='M23 2c4 10 16 16 16 32a16 16 0 0 1-32 0c0-8 5-12 8-18 1 6 4 8 6 9-1-9 0-16 2-23z'/%3E%3C/svg%3E") center / contain no-repeat;
+          mask: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 46 60'%3E%3Cpath d='M23 2c4 10 16 16 16 32a16 16 0 0 1-32 0c0-8 5-12 8-18 1 6 4 8 6 9-1-9 0-16 2-23z'/%3E%3C/svg%3E") center / contain no-repeat;
+}
+.fn-label {
+  display: inline-block; min-width: 3.6em; margin-right: .35em;
+  font-size: .72em; font-weight: 700; letter-spacing: .14em; text-transform: uppercase;
+  color: var(--accent-soft);
+}
