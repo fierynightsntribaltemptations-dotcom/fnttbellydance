@@ -1,0 +1,13 @@
+{
+  "name": "Fire Deck",
+  "short_name": "Fire Deck",
+  "start_url": "/api/deck",
+  "scope": "/",
+  "display": "standalone",
+  "background_color": "#120604",
+  "theme_color": "#120604",
+  "icons": [
+    { "src": "/fire-deck-icon-192.png", "sizes": "192x192", "type": "image/png" },
+    { "src": "/fire-deck-icon-512.png", "sizes": "512x512", "type": "image/png" }
+  ]
+}
