@@ -1,0 +1,45 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex">
+<title>Fire Deck · Student Login</title>
+<link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@700&family=Montserrat:wght@500;600;700&display=swap" rel="stylesheet">
+<style>
+*{box-sizing:border-box}
+body{margin:0;min-height:100vh;display:grid;place-items:center;padding:20px;background:radial-gradient(120% 60% at 50% 110%,#7c2d12 0%,#2a0907 45%,#120604 80%);color:#fff4e6;font:16px/1.5 Montserrat,system-ui,sans-serif}
+form{width:100%;max-width:380px;padding:28px 24px;border:1px solid #fbbf2444;border-radius:18px;background:#00000055;text-align:center}
+h1{font-family:Cinzel,Georgia,serif;font-size:36px;margin:10px 0 4px}
+p{margin:0 0 18px;color:#e8cdb8;font-size:15px}
+label{display:block;text-align:left;font-weight:600;font-size:14px;margin:14px 0 6px}
+input{width:100%;min-height:50px;padding:0 14px;border-radius:12px;border:1px solid #fbbf2466;background:#1f0a07;color:#fff4e6;font:600 18px Montserrat,sans-serif;letter-spacing:.04em}
+input:focus{outline:3px solid #fbbf24;outline-offset:1px}
+button{width:100%;min-height:54px;margin-top:22px;border:0;border-radius:14px;background:linear-gradient(180deg,#fb923c,#ea580c);color:#1a0805;font:700 18px Montserrat,sans-serif;cursor:pointer}
+#msg{min-height:22px;margin-top:14px;color:#fbbf24;font-weight:600;font-size:14px}
+small{display:block;margin-top:16px;color:#e8cdb8;font-size:13px}
+</style>
+</head>
+<body>
+<form method="post" action="/api/login">
+  <svg width="46" height="60" viewBox="0 0 46 60" aria-hidden="true"><path d="M23 2c4 10 16 16 16 32a16 16 0 0 1-32 0c0-8 5-12 8-18 1 6 4 8 6 9-1-9 0-16 2-23z" fill="#fbbf24"/><path d="M23 30c2 5 8 8 8 15a8 8 0 0 1-16 0c0-4 3-7 4-10 1 3 2 4 3 4 0-4 0-6 1-9z" fill="#fff7e6" opacity=".85"/></svg>
+  <h1>Fire Deck</h1>
+  <p>For Fiery Nights &amp; Tribal Temptations students</p>
+  <label for="phone">Your phone number</label>
+  <input id="phone" name="phone" type="tel" inputmode="tel" autocomplete="tel" placeholder="(859) 555-1234" required>
+  <label for="pin">Your PIN from Firestorm</label>
+  <input id="pin" name="pin" type="password" inputmode="numeric" autocomplete="current-password" placeholder="6 digits" required>
+  <button type="submit">Let's dance</button>
+  <div id="msg" role="status"></div>
+  <small>No PIN yet? Ask Firestorm in class.</small>
+</form>
+<script>
+{
+  const q = new URLSearchParams(location.search), m = document.getElementById('msg');
+  const say = { n: "That phone number and PIN don't match. Check with Firestorm.", f: 'Enter your 10-digit phone number and your PIN.', s: 'Something went wrong on our end. Try again in a minute.', d: 'This PIN is already set up on another phone. Ask Firestorm to reset it.', d: 'This PIN is already set up on another phone. Ask Firestorm to reset it.', out: "You're logged out. See you on the dance floor!", x: 'Please log in below.' };
+  const k = q.get('e') || (q.get('out') ? 'out' : '');
+  if (say[k]) m.textContent = say[k];
+}
+</script>
+</body>
+</html>
